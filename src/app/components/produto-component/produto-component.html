@@ -1,0 +1,46 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-xl-8 col-lg-9 col-md-10">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-success text-white py-3">
+          <h2 class="text-center mb-0"> Cadastro de Produto </h2>
+        </div>
+        <div class="card-body p-4">
+          <div class="mb-4">
+            <label class="form-label fw-bold">Nome do Produto</label>
+            <input type="text" class="form-control form-control-lg" [(ngModel)]="produto.nomeProduto">
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-4">
+              <label class="form-label fw-bold">Quantidade</label>
+              <input type="number" class="form-control form-control-lg" [(ngModel)]="produto.quantidade" (input)="calcularTotal()">
+            </div>
+            <div class="col-md-4 mb-4">
+              <label class="form-label fw-bold">Preço Unitário</label>
+              <input type="text" class="form-control form-control-lg" [(ngModel)]="produto.precoUnitario"  (input)="calcularTotal()">
+            </div>
+            <div class="col-md-4 mb-4">
+              <label class="form-label fw-bold">Preço Total</label>
+              <input type="number" class="form-control form-control-lg bg-light" [(ngModel)]="produto.precoTotal" readonly>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-bold">Imagem do Produto </label>
+            <input type="file" class="form-control form-control-lg" accept="image/*" (change)="carregarImagem($event)">
+          </div>
+
+          @if(produto.imagem){
+          <div class="text-center mb-4">
+            <img [src]="produto.imagem" alt="Imagem do Produto" class="img-fluid rounded shadow border"  style="max-height:350px; max-width:100%;">
+          </div>
+          }
+
+          <div class="d-flex justify-content-end gap-2">
+            <button class="btn btn-outline-secondary btn-lg" type="button">Limpar</button>
+            <button class="btn btn-success btn-lg px-5" (click)="salvar()">Salvar Produto</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

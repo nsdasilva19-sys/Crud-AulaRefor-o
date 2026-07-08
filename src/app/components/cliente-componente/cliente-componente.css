@@ -1,0 +1,38 @@
+.card {
+  border-radius: 15px;
+  border: none;
+}
+
+.card-header {
+  padding: 20px;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.card-body {
+  padding: 35px;
+}
+
+.form-control {
+  height: 50px;
+  font-size: 1rem;
+}
+
+.form-label {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.btn {
+  min-width: 180px;
+}
+
+.img-thumbnail {
+  max-width: 350px;
+  border-radius: 10px;
+}
+
+.container-fluid {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
